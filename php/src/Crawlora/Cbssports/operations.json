@@ -1,0 +1,204 @@
+{
+  "platform": "cbssports",
+  "operationCount": 5,
+  "operationIds": [
+    "cbssports-article",
+    "cbssports-author",
+    "cbssports-headlines",
+    "cbssports-news",
+    "cbssports-sections"
+  ],
+  "methods": {
+    "article": "cbssports-article",
+    "author": "cbssports-author",
+    "headlines": "cbssports-headlines",
+    "news": "cbssports-news",
+    "sections": "cbssports-sections"
+  },
+  "operations": {
+    "cbssports-article": {
+      "id": "cbssports-article",
+      "method": "GET",
+      "path": "/cbssports/article",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical CBS Sports article URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.cbssports.com/college-football/news/president-trump-attending-texas-tennessee/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cbssports-author": {
+      "id": "cbssports-author",
+      "method": "GET",
+      "path": "/cbssports/author",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Writer slug, e.g. david-cobb",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "david-cobb"
+        },
+        {
+          "description": "Canonical cbssports.com/writers/<slug>/ URL; alternative to slug",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.cbssports.com/writers/david-cobb/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cbssports-headlines": {
+      "id": "cbssports-headlines",
+      "method": "GET",
+      "path": "/cbssports/headlines",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "nfl",
+            "college-football",
+            "nba",
+            "college-basketball",
+            "womens-college-basketball",
+            "wnba",
+            "mlb",
+            "nhl",
+            "soccer",
+            "golf",
+            "tennis",
+            "ufc",
+            "mma",
+            "boxing",
+            "wwe",
+            "nascar",
+            "motor-sports",
+            "olympics",
+            "betting",
+            "prediction",
+            "general"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CBS Sports section slug",
+          "enum": [
+            "nfl",
+            "college-football",
+            "nba",
+            "college-basketball",
+            "womens-college-basketball",
+            "wnba",
+            "mlb",
+            "nhl",
+            "soccer",
+            "golf",
+            "tennis",
+            "ufc",
+            "mma",
+            "boxing",
+            "wwe",
+            "nascar",
+            "motor-sports",
+            "olympics",
+            "betting",
+            "prediction",
+            "general"
+          ],
+          "in": "query",
+          "name": "section",
+          "required": true,
+          "type": "string",
+          "x-example": "nfl"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cbssports-news": {
+      "id": "cbssports-news",
+      "method": "GET",
+      "path": "/cbssports/news",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "cbssports-sections": {
+      "id": "cbssports-sections",
+      "method": "GET",
+      "path": "/cbssports/sections",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
