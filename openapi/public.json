@@ -1,0 +1,551 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "cbssports.AuthorArticle": {
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "cbssports.AuthorResponse": {
+      "properties": {
+        "articles": {
+          "items": {
+            "$ref": "#/definitions/cbssports.AuthorArticle"
+          },
+          "type": "array"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the profile page data the fields above do not model: every\nJSON-LD node, every named meta tag, link tags, page chrome, the main\ncontent's images, headings, bio links and time elements, and contact and\nsocial links (see newsplatform.AuthorPageExtras). Omitted when empty.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "twitter": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.ArticleResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the page data the fields above do not model, so nothing\nthe publisher sends is dropped: \"json_ld\" (the NewsArticle node minus the\nkeys surfaced above, including full author and image objects, keywords,\npublisher, isAccessibleForFree, wordCount, ...), \"json_ld_nodes\" (every\nother JSON-LD node on the page), \"meta\" (every named meta tag: og:*,\ntwitter:*, article:*, parsely/sailthru, ...; a repeated name is an\narray), \"links\" (canonical, alternate, amphtml, prev/next, author, ...\nlink tags), \"page\" (html lang, title, h1), and \"body\" (images with\ncaptions, videos and embeds, in-text links, headings, tags, related\nlinks, bylines and time elements). Omitted when empty.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "paywalled": {
+          "description": "Paywalled is true when the publisher serves only a teaser of this\narticle to anonymous readers, so Paragraphs is a partial body rather than\nthe full text. It is omitted when the full public body was returned.",
+          "type": "boolean"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.HeadlineItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the part of the upstream feed entry (or hub card) that the\nfields above do not model: RSS/Atom children such as category, guid,\ncontent:encoded, media:*, dc:* and enclosure attributes, keyed by the\nelement name with its namespace prefix, attributes as \"@name\" and text\nbeside attributes as \"#text\". Omitted when the entry carries nothing\nelse.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.HeadlinesResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras is the feed-level extras described on NewsResponse.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/newsplatform.HeadlineItem"
+          },
+          "type": "array"
+        },
+        "section": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.NewsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the feed-level fields (RSS channel or Atom feed title,\ndescription, language, lastBuildDate, generator, image, links and\nnamespaced children) under \"channel\" or \"feed\". Omitted for hub pages\nthat are not an RSS/Atom feed.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/newsplatform.HeadlineItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.Section": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "newsplatform.SectionsResponse": {
+      "properties": {
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/newsplatform.Section"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.articleResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.ArticleResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.cbsSportsAuthorResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/cbssports.AuthorResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.headlinesResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.HeadlinesResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.newsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.NewsResponse"
+        }
+      },
+      "type": "object"
+    },
+    "publicnews.sectionsResponseDoc": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/newsplatform.SectionsResponse"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/cbssports/article": {
+      "get": {
+        "description": "Returns a CBS Sports article by `url`, a canonical `https://www.cbssports.com/<sport>/news/<slug>/` address, including `nfl/draft/news/` and fantasy football news: title, description, publication and update times, authors, lead image and body `paragraphs`. Video, scores, schedule and player pages are rejected. `paywalled` is omitted because the articles are free.",
+        "operationId": "cbssports-article",
+        "parameters": [
+          {
+            "description": "Canonical CBS Sports article URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.cbssports.com/college-football/news/president-trump-attending-texas-tennessee/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.articleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CBS Sports article content",
+        "tags": [
+          "cbssports"
+        ]
+      }
+    },
+    "/cbssports/author": {
+      "get": {
+        "description": "Returns a CBS Sports writer's profile, identified by `slug` (such as `david-cobb`) or a `cbssports.com/writers/<slug>/` `url`; exactly one is required and an unknown slug returns not-found. The response has name, title, headshot, bio, X/Twitter link and about 15 recent articles with title, URL and summary. Profile fields the page lacks are omitted.",
+        "operationId": "cbssports-author",
+        "parameters": [
+          {
+            "description": "Writer slug, e.g. david-cobb",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "david-cobb"
+          },
+          {
+            "description": "Canonical cbssports.com/writers/<slug>/ URL; alternative to slug",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.cbssports.com/writers/david-cobb/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.cbsSportsAuthorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a CBS Sports writer profile",
+        "tags": [
+          "cbssports"
+        ]
+      }
+    },
+    "/cbssports/headlines": {
+      "get": {
+        "description": "Returns fresh headlines from one CBS Sports per-sport feed. `section` is required and takes one of 21 slugs, such as `nfl`, `college-basketball`, `soccer`, `ufc`, `betting` or `general`. Each item has a title and URL, and may carry a summary, author, publication time and image.",
+        "operationId": "cbssports-headlines",
+        "parameters": [
+          {
+            "description": "CBS Sports section slug",
+            "enum": [
+              "nfl",
+              "college-football",
+              "nba",
+              "college-basketball",
+              "womens-college-basketball",
+              "wnba",
+              "mlb",
+              "nhl",
+              "soccer",
+              "golf",
+              "tennis",
+              "ufc",
+              "mma",
+              "boxing",
+              "wwe",
+              "nascar",
+              "motor-sports",
+              "olympics",
+              "betting",
+              "prediction",
+              "general"
+            ],
+            "in": "query",
+            "name": "section",
+            "required": true,
+            "type": "string",
+            "x-example": "nfl"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.headlinesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CBS Sports section headlines",
+        "tags": [
+          "cbssports"
+        ]
+      }
+    },
+    "/cbssports/news": {
+      "get": {
+        "description": "Returns the current CBS Sports headlines across every sport, with no input needed: news stories, analysis columns and picks or predictions articles. Only article links are returned; video, scores, schedule and player pages are filtered out. Items have `title` and `url`, plus `summary`, `published_at` and `author` when provided.",
+        "operationId": "cbssports-news",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.newsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CBS Sports top stories",
+        "tags": [
+          "cbssports"
+        ]
+      }
+    },
+    "/cbssports/sections": {
+      "get": {
+        "description": "Lists the 21 CBS Sports per-sport sections accepted by `cbssports-headlines`, from `nfl`, `nba` and `soccer` to `betting`, `prediction` and `general`. Each has a `slug`, a display `name` and the feed `url`. A feed can include a story from a neighbouring sport, and off-season ones such as `olympics` can be weeks or months old.",
+        "operationId": "cbssports-sections",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/publicnews.sectionsResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CBS Sports sections",
+        "tags": [
+          "cbssports"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "cbssports"
+    }
+  ]
+}
